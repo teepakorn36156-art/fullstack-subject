@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}รายการคอนเสิร์ตทั้งหมด | TicketFlash{% endblock %}
+
+{% block content %}
+    {% if last_event_id and last_event_title %}
+        <div class="card" style="background: #f0f9ff; border-left: 4px solid #0284c7;">
+            <strong>เพิ่งดูล่าสุด:</strong>
+            <a href="{% url 'event-detail' last_event_id %}">{{ last_event_title }}</a>
+            <a href="{% url 'clear-recent' %}" style="float: right; color: #64748b; font-size: 0.85rem;">[ล้างประวัติ]</a>
+        </div>
+    {% endif %}
+
+    <h1>รายการคอนเสิร์ตที่เปิดจำหน่าย</h1>
+    {% for event in events %}
+        <div class="card">
+            <span class="badge">{{ event.category.name|default:"ทั่วไป" }}</span>
+            <h2>{{ event.title }}</h2>
+            <p>ราคาบัตร: <strong>{{ event.price|floatformat:2 }} บาท</strong> | คงเหลือ: {{ event.available_tickets }} ใบ</p>
+            <a href="{% url 'event-detail' event.pk %}" class="btn">ดูรายละเอียดและจองตั๋ว</a>
+        </div>
+    {% empty %}
+        <div class="card"><p>ยังไม่มีรายการคอนเสิร์ตในขณะนี้</p></div>
+    {% endfor %}
+{% endblock %}

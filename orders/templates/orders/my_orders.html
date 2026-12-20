@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}คำสั่งซื้อของฉัน (Session) | TicketFlash{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>คำสั่งซื้อในรอบการใช้งานปัจจุบัน (Session)</h2>
+        <p style="font-size: 0.85rem; color: #64748b;">
+            Session Key: <code>{{ session_key|default:"ยังไม่มี Session" }}</code>
+        </p>
+        <hr>
+        {% for order in orders %}
+            <p>
+                <strong>Order #{{ order.id }}</strong> — {{ order.event.title }}
+                ({{ order.quantity }} ใบ) |
+                สถานะ: {% if order.is_paid %}<span style="color: #15803d;">ชำระแล้ว</span>{% else %}<span style="color: #b45309;">รอชำระเงิน</span>{% endif %}
+            </p>
+        {% empty %}
+            <p>ยังไม่มีประวัติการสั่งซื้อใน Session นี้</p>
+        {% endfor %}
+        <a href="{% url 'event-home' %}" class="btn" style="margin-top: 1rem;">กลับหน้าหลัก</a>
+    </div>
+{% endblock %}

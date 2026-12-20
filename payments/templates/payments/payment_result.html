@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}ผลการชำระเงิน | TicketFlash{% endblock %}
+
+{% block content %}
+    <div class="card">
+        {% if error %}
+            <div class="alert-error">{{ error }}</div>
+        {% else %}
+            <h2 style="color: #15803d;">ชำระเงินสำเร็จ!</h2>
+            <p>คำสั่งซื้อ #{{ order.id }} ({{ order.event.title }}) ยอด {{ total_amount|floatformat:2 }} บาท ชำระเรียบร้อยแล้ว</p>
+        {% endif %}
+        <a href="{% url 'my-orders' %}" class="btn">ดูคำสั่งซื้อใน Session</a>
+        <a href="{% url 'event-home' %}" style="margin-left: 1rem;">กลับหน้าหลัก</a>
+    </div>
+{% endblock %}
